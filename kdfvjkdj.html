@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ландшафтный дизайн — простая версия</title>
+    <style>
+        /* ОЧЕНЬ ПРОСТЫЕ СТИЛИ — всё понятно новичку */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;  /* самый простой шрифт */
+            background: #f0f7ee;  /* светлый зеленый фон */
+            color: #1d3b2c;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* ЗАГОЛОВКИ */
+        h1 {
+            text-align: center;
+            font-size: 40px;
+            color: #1f5e3a;
+            margin: 10px 0;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #236b41;
+            margin: 25px 0 15px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 24px;
+            color: #1d613a;
+            margin-bottom: 12px;
+        }
+
+        /* КНОПКИ И ФОРМЫ */
+        input, button {
+            font-size: 18px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 2px solid #7fb07f;
+        }
+
+        button {
+            background: #2a7e4f;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            padding: 15px 30px;
+        }
+
+        button:hover {
+            background: #1d5f3a;
+        }
+
+        /* ПРОСТЫЕ КАРТОЧКИ */
+        .card {
+            background: #e6f3e6;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 15px 0;
+        }
+
+        /* МЕСТО ДЛЯ КАРТИНОК */
+        .img-placeholder {
+            background: #c7e0c7;
+            height: 150px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #2c5a2c;
+            border: 3px dashed #5f9e5f;
+            margin: 15px 0;
+        }
+
+        .small-img {
+            background: #c7e0c7;
+            height: 80px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            border: 2px dashed #5f9e5f;
+        }
+
+        /* СЕТКИ — самые простые */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* СТАТИСТИКА */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: #d9eed9;
+            padding: 30px;
+            border-radius: 60px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 50px;
+            font-weight: bold;
+            color: #1b6b3b;
+        }
+
+        /* ФОРМА */
+        .form-box {
+            background: #d2e9d2;
+            padding: 40px;
+            border-radius: 60px 20px 60px 20px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .form-group {
+            margin: 20px 0;
+            text-align: left;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-group input {
+            width: 100%;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 50px;
+            margin: 20px 0;
+        }
+
+        .checkbox input {
+            width: 25px;
+            height: 25px;
+        }
+
+        /* ПРОСТО ТЕКСТ */
+        .green-banner {
+            background: #b8dcb8;
+            padding: 30px;
+            border-radius: 40px;
+            text-align: center;
+            font-size: 28px;
+            margin: 30px 0;
+        }
+
+        .slogan {
+            background: #e2f3e2;
+            padding: 30px;
+            text-align: center;
+            font-size: 36px;
+            border: 4px solid #7fb07f;
+            margin: 30px 0;
+        }
+
+        /* для телефонов */
+        @media (max-width: 700px) {
+            .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== ШАПКА ===== -->
+        <h1>ЛАНДШАФТНЫЙ ДИЗАЙН</h1>
+        <p style="text-align: center; font-size: 22px; color: #2b6b3e;">Благоустройство и озеленение участка</p>
+        
+        <!-- картинка -->
+        <div class="img-placeholder">🌳 ЗДЕСЬ БУДЕТ ФОТО УЧАСТКА</div>
+
+        <!-- ===== ТРИ ГЛАВНЫЕ УСЛУГИ ===== -->
+        <div class="grid-3">
+            <div class="card">
+                <h3>ПРОЕКТИРОВАНИЕ</h3>
+                <p>Готовый проект за 3 дня</p>
+                <div class="small-img">📷 проект</div>
+            </div>
+            <div class="card">
+                <h3>БЛАГОУСТРОЙСТВО</h3>
+                <p>Работы, кукурузы, бордюрки</p>
+                <div class="small-img">📷 процесс</div>
+            </div>
+            <div class="card">
+                <h3>УСТРОЙСТВО ГАЗОНА</h3>
+                <p>Выбор растений, посев, откорм</p>
+                <div class="small-img">📷 газон</div>
+            </div>
+        </div>
+
+        <!-- ===== ОСВЕЩЕНИЕ ===== -->
+        <div class="card">
+            <h2>ЛАНДШАФТНОЕ ОСВЕЩЕНИЕ</h2>
+            <p>Индивидуальные решения для вашего участка</p>
+            <div class="img-placeholder">💡 ФОТО ОСВЕЩЕНИЯ</div>
+        </div>
+
+        <!-- ===== ЭКОЛОГИЧНЫЙ ПОДХОД ===== -->
+        <div class="green-banner">
+            🌱 ЭКОЛОГИЧНЫЙ ПОДХОД — от идеи до ухода
+            <div class="small-img" style="margin-top: 15px;">🍃 природа</div>
+        </div>
+
+        <!-- ===== ПОПУЛЯРНЫЕ УСЛУГИ ===== -->
+        <h2>ПОПУЛЯРНЫЕ УСЛУГИ</h2>
+        <p style="text-align: center; font-size: 20px;">которые преобразят ваш участок</p>
+        <div class="flex-row">
+            <span style="background: #d9ead3; padding: 12px 30px; border-radius: 50px; font-size: 22px;">ПРОЕКТИРОВАНИЕ</span>
+            <span style="background: #d9ead3; padding: 12px 30px; border-radius: 50px; font-size: 22px;">ВОДОЕМЫ</span>
+            <span style="background: #d9ead3; padding: 12px 30px; border-radius: 50px; font-size: 22px;">ОЗЕЛЕНЕНИЕ</span>
+        </div>
+
+        <!-- ===== ПРИМЕРЫ РАБОТ ===== -->
+        <h2 style="margin-top: 40px;">Наши проекты</h2>
+        <div class="grid-4">
+            <div class="card">
+                <div class="small-img">🏡</div>
+                <p><strong>Проект дома</strong><br>Москва</p>
+            </div>
+            <div class="card">
+                <div class="small-img">⛰️</div>
+                <p><strong>Альпийская горка</strong><br>Краснолицкий</p>
+            </div>
+            <div class="card">
+                <div class="small-img">🌿</div>
+                <p><strong>Экозона</strong><br>Краснолицкий</p>
+            </div>
+            <div class="card">
+                <div class="small-img">🌱</div>
+                <p><strong>Укладка газона</strong><br>Краснолицкий</p>
+            </div>
+        </div>
+
+        <!-- ===== ВОДОЕМЫ (3 колонки) ===== -->
+        <div class="card">
+            <h2>ВОДОЕМЫ И ПРУДЫ</h2>
+            <div class="img-placeholder">🏞️ ФОТО ПРУДА</div>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>Пруды</h4>
+                    <ul>
+                        <li>Проектирование</li>
+                        <li>30 лет истории</li>
+                    </ul>
+                    <div class="small-img">🌊</div>
+                </div>
+                <div class="card">
+                    <h4>Оборудование</h4>
+                    <ul>
+                        <li>Подводные системы</li>
+                        <li>Автополив</li>
+                    </ul>
+                    <div class="small-img">💧</div>
+                </div>
+                <div class="card">
+                    <h4>Освещение</h4>
+                    <ul>
+                        <li>Дорожки</li>
+                        <li>Декоративный свет</li>
+                    </ul>
+                    <div class="small-img">✨</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ОЗЕЛЕНЕНИЕ ===== -->
+        <div class="grid-3">
+            <div class="card">🌿 Озеленение<br><div class="small-img">🌳</div></div>
+            <div class="card">💧 Уход за садом<br><div class="small-img">🍂</div></div>
+            <div class="card">🏆 Качество<br><div class="small-img">⭐</div></div>
+        </div>
+
+        <!-- ===== ФОРМА С ТЕЛЕФОНОМ И ГАЛОЧКОЙ ===== -->
+        <div class="form-box">
+            <h2 style="color: #002b1c;">❓ ПОЯВИЛИСЬ ВОПРОСЫ?</h2>
+            <p style="font-size: 24px;">Менеджер с радостью ответит!</p>
+            
+            <form>
+                <div class="form-group">
+                    <label for="phone" style="font-size: 20px;">📞 Ваш телефон:</label>
+                    <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
+                </div>
+                
+                <div class="checkbox">
+                    <input type="checkbox" id="agree" checked required>
+                    <label for="agree" style="font-size: 16px;">Я согласен с пользовательским соглашением</label>
+                </div>
+                
+                <button type="submit">ПРОКОНСУЛЬТИРОВАТЬСЯ</button>
+            </form>
+        </div>
+
+        <!-- ===== СЛОГАН ===== -->
+        <div class="slogan">
+            ВАШ САД - НАШИМИ РУКАМИ!
+            <br><small style="font-size: 18px;">Ваш сад – наша забота</small>
+        </div>
+
+        <!-- ===== ЦИФРЫ ===== -->
+        <div class="stats">
+            <div><span class="stat-number">25</span><br>Жилых дворов</div>
+            <div><span class="stat-number">280</span><br>Домов</div>
+            <div><span class="stat-number">1000га</span><br>Запас воды</div>
+            <div><span class="stat-number">100000</span><br>Растений</div>
+        </div>
+
+        <!-- ===== ВЫПОЛНЕННЫЕ ПРОЕКТЫ ===== -->
+        <div class="card">
+            <h2>ВЫПОЛНЕННЫЕ ПРОЕКТЫ</h2>
+            <p style="font-size: 20px;">Задача: создать комфортные условия для проживания.</p>
+            <div class="img-placeholder">🏗️ ФОТО ГОТОВЫХ ОБЪЕКТОВ</div>
+        </div>
+
+        <!-- маленький комментарий про опечатки (как в оригинале) -->
+        <p style="color: #777; margin-top: 30px; font-style: italic;">* сохранены оригинальные тексты: "кукурузы", "бордюрки", "подтесов"</p>
+    </div>
+</body>
+</html>
